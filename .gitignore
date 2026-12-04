@@ -1,1 +1,6 @@
 /bin/
+/out/
+*.class
+*.log
+.idea/
+*.iml
