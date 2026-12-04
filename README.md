@@ -31,7 +31,7 @@ MyEmergency est une application répartie en Java. Le client envoie une urgence 
 | Technologie | Utilisation dans le projet |
 |---|---|
 | **Java RMI** | Interfaces distantes (`EmergencyGateway`, `EmergencyService`), objets distants (`UnicastRemoteObject`), registre RMI sur le port 1099, appels distants `submitEmergency()` et `handleEmergency()` |
-| **JNDI** | Annuaire des objets distants : `InitialContext`, `rebind()` côté serveur, `lookup()` côté Gateway et client, configuration dans `jndi.properties` |
+| **JNDI** | Annuaire des objets distants : `InitialContext`, `rebind()` côté serveur, `lookup()` côté Gateway et client, configuration dans `src/jndi.properties` |
 | **Sérialisation** | `EmergencyRequest` et `EmergencyResponse` implémentent `Serializable` |
 | **Threads** | `synchronized` sur les compteurs partagés, `SwingWorker` pour l'appel distant dans l'interface |
 | **Swing** | Interface graphique du client (`ClientGUI`) |
@@ -50,7 +50,7 @@ MyEmergency est une application répartie en Java. Le client envoie une urgence 
 
 ### Pourquoi JNDI ?
 - JNDI fournit une **interface standard d'annuaire** : le code utilise `InitialContext`, `rebind()` et `lookup()` avec des **noms logiques** (`EmergencyGateway`, `FireService`…), sans adresse `rmi://` écrite en dur dans les classes.
-- La configuration de l'annuaire (type et adresse) est **séparée du code**, dans `jndi.properties`. On peut changer d'annuaire ou de machine sans modifier les classes métier.
+- La configuration de l'annuaire (type et adresse) est **séparée du code**, dans `src/jndi.properties`. On peut changer d'annuaire ou de machine sans modifier les classes métier.
 - Le **Gateway** utilise JNDI pour **retrouver dynamiquement** le service choisi par la classification : ajouter un service revient à l'enregistrer sous un nouveau nom.
 
 ### Pourquoi un Gateway ?
@@ -122,7 +122,7 @@ MyEmergency est une application répartie en Java. Le client envoie une urgence 
 | `client` | `ClientApp` | Client console |
 | `utils` | `JNDIConfig` | Création du contexte JNDI et noms JNDI des objets distants |
 | `utils` | `Logger` | Journalisation horodatée par composant |
-| `src` | `jndi.properties` | Configuration JNDI (fabrique de contexte du registre RMI, adresse) |
+| `src` | `src/jndi.properties` | Configuration JNDI (fabrique de contexte du registre RMI, adresse) |
 
 ### Algorithme de classification
 Chaque service possède une liste de mots-clés, en anglais et en français :
@@ -190,7 +190,7 @@ git clone https://github.com/mariem-touiti/My-Emergency-projetDAR.git
 ### Avec IntelliJ IDEA
 1. `File` → `New` → `Project from Version Control…` → coller l'URL du repository → **Clone**.
 2. `File` → `Project Structure` → **Project** → choisir un **JDK 11 ou plus**.
-3. Clic droit sur `src` → **Mark Directory as** → **Sources Root** (le fichier `jndi.properties` doit rester dans `src`).
+3. Clic droit sur `src` → **Mark Directory as** → **Sources Root** (le fichier `src/jndi.properties` doit rester dans `src`).
 
 ### En ligne de commande
 ```
@@ -248,7 +248,7 @@ Ouvrir `WEB-APP/site-urgence/index.html` dans un navigateur. Le site présente l
 |---|---|---|
 | `ConnectException: Connection refused` | Le serveur n'est pas démarré | Lancer `RMIServer` avant le client |
 | `Port already in use: 1099` | Un ancien serveur tourne encore | Arrêter tous les programmes Java puis relancer |
-| `NoInitialContextException` | `jndi.properties` introuvable | Vérifier qu'il est dans `src` (racine du classpath) |
+| `NoInitialContextException` | `src/jndi.properties` introuvable | Vérifier qu'il est dans `src` (racine du classpath) |
 | `NameNotFoundException` | Objet non enregistré dans l'annuaire | Vérifier que le serveur a bien démarré sans erreur |
 | Erreur sur `repeat` à la compilation | JDK 8 | Utiliser un JDK 11 ou plus |
 | `Connection timed out` sur deux machines | Mauvaise IP ou pare-feu | Vérifier l'IP, autoriser Java dans le pare-feu |
