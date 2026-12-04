@@ -4,9 +4,10 @@ import rmi.interfaces.EmergencyGateway;
 import rmi.interfaces.EmergencyService;
 import shared.EmergencyRequest;
 import shared.EmergencyResponse;
+import utils.JNDIConfig;
 import utils.Logger;
 
-import java.rmi.Naming;
+import javax.naming.Context;
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
 import java.util.HashMap;
@@ -21,10 +22,11 @@ public class GatewayImpl extends UnicastRemoteObject implements EmergencyGateway
     public GatewayImpl() throws RemoteException {
         super();
         serviceRegistry = new HashMap<>();
-        serviceRegistry.put("AMBULANCE", "rmi://localhost:1099/AmbulanceService");
-        serviceRegistry.put("FIRE", "rmi://localhost:1099/FireService");
-        serviceRegistry.put("POLICE", "rmi://localhost:1099/PoliceService");
-        Logger.log("GATEWAY", "Gateway initialized with service registry");
+        // Type de service -> nom JNDI de l'objet distant
+        serviceRegistry.put("AMBULANCE", JNDIConfig.AMBULANCE);
+        serviceRegistry.put("FIRE", JNDIConfig.FIRE);
+        serviceRegistry.put("POLICE", JNDIConfig.POLICE);
+        Logger.log("GATEWAY", "Gateway initialized (services found via JNDI)");
     }
 
     @Override
@@ -39,7 +41,7 @@ public class GatewayImpl extends UnicastRemoteObject implements EmergencyGateway
         // Dispatch to appropriate service
         try {
             String serviceUrl = serviceRegistry.get(serviceType);
-            EmergencyService service = (EmergencyService) Naming.lookup(serviceUrl);
+            EmergencyService service = trouverService(serviceUrl);
 
             Logger.log("GATEWAY", "Dispatching to " + serviceType + " service...");
             EmergencyResponse response = service.handleEmergency(request);
@@ -65,10 +67,20 @@ public class GatewayImpl extends UnicastRemoteObject implements EmergencyGateway
             if (serviceUrl == null) {
                 return "UNKNOWN";
             }
-            EmergencyService service = (EmergencyService) Naming.lookup(serviceUrl);
+            EmergencyService service = trouverService(serviceUrl);
             return service.isAvailable() ? "ONLINE" : "OFFLINE";
         } catch (Exception e) {
             return "OFFLINE";
+        }
+    }
+
+    // Recherche d'un service dans l'annuaire via JNDI
+    private EmergencyService trouverService(String nomJndi) throws Exception {
+        Context ctx = JNDIConfig.context();
+        try {
+            return (EmergencyService) ctx.lookup(nomJndi);
+        } finally {
+            ctx.close();
         }
     }
 

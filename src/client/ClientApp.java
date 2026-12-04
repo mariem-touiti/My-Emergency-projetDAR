@@ -5,7 +5,9 @@ import shared.EmergencyRequest;
 import shared.EmergencyResponse;
 import utils.Logger;
 
-import java.rmi.Naming;
+import utils.JNDIConfig;
+
+import javax.naming.Context;
 import java.util.Scanner;
 
 public class ClientApp {
@@ -23,7 +25,9 @@ public class ClientApp {
 
             // Connect to Gateway
             Logger.log("CLIENT", "Connecting to Emergency Gateway on " + host + "...");
-            EmergencyGateway gateway = (EmergencyGateway) Naming.lookup("rmi://" + host + ":1099/EmergencyGateway");
+            // Recherche du Gateway dans l'annuaire via JNDI
+            Context ctx = JNDIConfig.context(host);
+            EmergencyGateway gateway = (EmergencyGateway) ctx.lookup(JNDIConfig.GATEWAY);
             Logger.log("CLIENT", "✓ Connected to Emergency Gateway");
 
             System.out.println();

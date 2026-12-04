@@ -131,11 +131,11 @@
   </svg>
 </div>
 <div class="wrap sw"><div class="stats">
-  <div><b>4</b><span>objets distants RMI</span></div>
+  <div><b>2</b><span>technologies : RMI + JNDI</span></div>
+  <div><b>4</b><span>objets distants</span></div>
   <div><b>3</b><span>services d'urgence</span></div>
   <div><b>74</b><span>mots-clés FR / EN</span></div>
-  <div><b>1099</b><span>port du registre</span></div>
-</div></div></section>
+  </div></div></section>
 
 <section class="sec soft" id="services"><div class="wrap">
   <div class="head"><h2>Trois services, un seul numéro</h2><p>Chaque service est un objet distant RMI. Le Gateway l'appelle selon les mots-clés trouvés.</p></div>
@@ -167,7 +167,7 @@
 </div></section>
 
 <section class="sec" id="architecture"><div class="wrap">
-  <div class="head"><h2>Architecture RMI</h2><p>Le client parle à un seul objet distant : le Gateway. Le Gateway appelle ensuite le bon service.</p></div>
+  <div class="head"><h2>Architecture RMI</h2><p>JNDI sert à retrouver les objets distants par leur nom, RMI à appeler leurs méthodes. Le client ne parle qu'au Gateway.</p></div>
 
   <div class="card diag">
     <svg class="desk" viewBox="0 0 1000 380" role="img" aria-label="Client, registre RMI, Gateway et trois services">
@@ -181,7 +181,7 @@
       </g>
       <polygon points="400,184 410,190 400,196" fill="#121826"/>
       <text x="300" y="178" text-anchor="middle" font-size="14" fill="#5f6677">submitEmergency()</text>
-      <text x="250" y="52" text-anchor="middle" font-size="14" fill="#5f6677">lookup</text>
+      <text x="250" y="52" text-anchor="middle" font-size="14" fill="#5f6677">JNDI lookup</text>
       <text x="480" y="256" text-anchor="middle" font-size="14" fill="#5f6677">handleEmergency() →</text>
       <g>
         <rect x="40" y="150" width="160" height="80" rx="16" fill="#f6f7fb" stroke="#e7e9f0"/>
@@ -189,7 +189,7 @@
         <text x="120" y="208" text-anchor="middle" font-size="13" fill="#5f6677">ClientGUI</text>
         <rect x="400" y="20" width="160" height="72" rx="16" fill="#f6f7fb" stroke="#e7e9f0"/>
         <text x="480" y="52" text-anchor="middle" font-size="17" font-weight="800" fill="#121826">RMI Registry</text>
-        <text x="480" y="74" text-anchor="middle" font-size="13" fill="#5f6677">port 1099</text>
+        <text x="480" y="74" text-anchor="middle" font-size="13" fill="#5f6677">annuaire JNDI · 1099</text>
         <rect x="400" y="150" width="160" height="80" rx="16" fill="#121826"/>
         <text x="480" y="186" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">Gateway</text>
         <text x="480" y="208" text-anchor="middle" font-size="13" fill="#c9ccd6">+ classification</text>
@@ -221,21 +221,21 @@
   </div>
 
   <div class="flow">
-    <div class="card"><b>1</b><h3>Recherche</h3><p>Le client trouve le Gateway dans le registre.</p><code>Naming.lookup()</code></div>
+    <div class="card"><b>1</b><h3>Recherche JNDI</h3><p>Le client trouve le Gateway dans l'annuaire JNDI.</p><code>ctx.lookup("EmergencyGateway")</code></div>
     <div class="card"><b>2</b><h3>Envoi</h3><p>La demande est envoyée comme objet sérialisé.</p><code>submitEmergency(request)</code></div>
     <div class="card"><b>3</b><h3>Classification</h3><p>Le Gateway choisit le service.</p><code>RequestClassifier.classify()</code></div>
     <div class="card"><b>4</b><h3>Réponse</h3><p>Le service traite la demande et répond.</p><code>handleEmergency(request)</code></div>
   </div>
   <div class="comp">
     <div class="card"><h3>Objets échangés</h3><p><b>EmergencyRequest</b> : ID, description, lieu, priorité (1–10), date.</p><p><b>EmergencyResponse</b> : service, statut, message.</p><p class="sm">Les deux sont <code>Serializable</code> pour passer sur le réseau.</p></div>
-    <div class="card"><h3>Côté serveur</h3><p><b>RMIServer</b> crée le registre et publie 4 objets.</p><p><b>GatewayImpl</b> et les 3 services héritent de <code>UnicastRemoteObject</code>.</p><p class="sm">Compteurs protégés par <code>synchronized</code>.</p></div>
+    <div class="card"><h3>Côté serveur</h3><p><b>RMIServer</b> crée le registre et publie 4 objets via JNDI (<code>ctx.rebind</code>).</p><p><b>GatewayImpl</b> et les 3 services héritent de <code>UnicastRemoteObject</code>.</p><p class="sm">Compteurs protégés par <code>synchronized</code>.</p></div>
     <div class="card"><h3>Priorité</h3><p>Temps de traitement = priorité × 0,5 s.</p><p>Priorité 1 : 0,5 s · priorité 10 : 5 s.</p><p class="sm">Les urgences critiques passent en premier.</p></div>
   </div>
 </div></section>
 
 <section class="sec soft"><div class="wrap">
   <div class="head"><h2>Technologies</h2></div>
-  <div class="tech"><span>Java 21</span><span>Java RMI</span><span>RMI Registry</span><span>Serializable</span><span>Swing</span><span>synchronized</span><span>HTML · CSS · JS</span><span>Git &amp; GitHub</span></div>
+  <div class="tech"><span>Java 21</span><span>Java RMI</span><span>JNDI</span><span>RMI Registry</span><span>Serializable</span><span>Swing</span><span>synchronized</span><span>HTML · CSS · JS</span><span>Git &amp; GitHub</span></div>
 </div></section>
 
 

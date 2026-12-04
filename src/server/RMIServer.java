@@ -6,7 +6,9 @@ import services.FireServiceImpl;
 import services.PoliceServiceImpl;
 import utils.Logger;
 
-import java.rmi.Naming;
+import utils.JNDIConfig;
+
+import javax.naming.Context;
 import java.rmi.registry.LocateRegistry;
 
 public class RMIServer {
@@ -31,35 +33,40 @@ public class RMIServer {
                 Logger.log("SERVER", "RMI Registry already running on port 1099");
             }
 
+            // Contexte JNDI : l'annuaire utilisé est le registre RMI (voir jndi.properties)
+            Context ctx = JNDIConfig.context();
+            Logger.log("SERVER", "JNDI context ready (provider: "
+                    + ctx.getEnvironment().get(Context.PROVIDER_URL) + ")");
+
             // Create and bind Emergency Services
             Logger.log("SERVER", "Initializing emergency services...");
 
             AmbulanceServiceImpl ambulanceService = new AmbulanceServiceImpl();
-            Naming.rebind("rmi://localhost:1099/AmbulanceService", ambulanceService);
+            ctx.rebind(JNDIConfig.AMBULANCE, ambulanceService);
             Logger.log("SERVER", "✓ Ambulance Service registered");
 
             FireServiceImpl fireService = new FireServiceImpl();
-            Naming.rebind("rmi://localhost:1099/FireService", fireService);
+            ctx.rebind(JNDIConfig.FIRE, fireService);
             Logger.log("SERVER", "✓ Fire Service registered");
 
             PoliceServiceImpl policeService = new PoliceServiceImpl();
-            Naming.rebind("rmi://localhost:1099/PoliceService", policeService);
+            ctx.rebind(JNDIConfig.POLICE, policeService);
             Logger.log("SERVER", "✓ Police Service registered");
 
             // Create and bind Gateway
             GatewayImpl gateway = new GatewayImpl();
-            Naming.rebind("rmi://localhost:1099/EmergencyGateway", gateway);
+            ctx.rebind(JNDIConfig.GATEWAY, gateway);
             Logger.log("SERVER", "✓ Emergency Gateway registered");
 
             Logger.log("SERVER", "=".repeat(60));
             Logger.log("SERVER", "MyEmergency RMI Server is running!");
             Logger.log("SERVER", "Server address: "
                     + System.getProperty("java.rmi.server.hostname", "localhost"));
-            Logger.log("SERVER", "Available services:");
-            Logger.log("SERVER", "  - rmi://localhost:1099/EmergencyGateway");
-            Logger.log("SERVER", "  - rmi://localhost:1099/AmbulanceService");
-            Logger.log("SERVER", "  - rmi://localhost:1099/FireService");
-            Logger.log("SERVER", "  - rmi://localhost:1099/PoliceService");
+            Logger.log("SERVER", "Objects registered via JNDI:");
+            Logger.log("SERVER", "  - " + JNDIConfig.GATEWAY);
+            Logger.log("SERVER", "  - " + JNDIConfig.AMBULANCE);
+            Logger.log("SERVER", "  - " + JNDIConfig.FIRE);
+            Logger.log("SERVER", "  - " + JNDIConfig.POLICE);
             Logger.log("SERVER", "=".repeat(60));
             Logger.log("SERVER", "Press Ctrl+C to stop the server");
 

@@ -14,7 +14,9 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.geom.Path2D;
 import java.awt.geom.RoundRectangle2D;
-import java.rmi.Naming;
+import utils.JNDIConfig;
+
+import javax.naming.Context;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
@@ -48,7 +50,7 @@ public class ClientGUI extends JFrame {
     private EmergencyGateway gateway;
     private final String host;
 
-    private final JTextArea descArea = new JTextArea(4, 20);
+    private final JTextArea descArea = new JTextArea(2, 20);
     private final JTextField locField = new JTextField();
     private final JSlider prioSlider = new JSlider(1, 10, 5);
     private final JLabel prioValue = new JLabel("5");
@@ -105,6 +107,7 @@ public class ClientGUI extends JFrame {
         JPanel kpis = new JPanel(new GridLayout(1, 4, 12, 0));
         kpis.setOpaque(false);
         kpis.add(kTotal); kpis.add(kAmb); kpis.add(kFire); kpis.add(kPol);
+        kpis.setMinimumSize(new Dimension(100, 74));
         c.gridy = 1;
         body.add(kpis, c);
 
@@ -112,11 +115,20 @@ public class ClientGUI extends JFrame {
         c.gridy = 2; c.weighty = 1; c.insets = new Insets(0, 0, 0, 0);
         body.add(historyCard(), c);
 
-        root.add(body, BorderLayout.CENTER);
+        // Défilement vertical : tout reste accessible même sur un petit écran
+        JScrollPane scroll = new JScrollPane(body);
+        scroll.setBorder(null);
+        scroll.getViewport().setBackground(SOFT);
+        scroll.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        scroll.getVerticalScrollBar().setUnitIncrement(18);
+        root.add(scroll, BorderLayout.CENTER);
         setContentPane(root);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(1000, 820);
-        setMinimumSize(new Dimension(860, 720));
+
+        // Taille adaptée à l'écran (zoom Windows, petits écrans)
+        Rectangle ecran = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
+        setSize(Math.min(1040, ecran.width), Math.min(960, ecran.height));
+        setMinimumSize(new Dimension(Math.min(820, ecran.width), Math.min(600, ecran.height)));
         setLocationRelativeTo(null);
 
         sendBtn.addActionListener(e -> envoyer());
@@ -144,7 +156,7 @@ public class ClientGUI extends JFrame {
         JLabel t = new JLabel("MyEmergency");
         t.setFont(f(Font.BOLD, 24));
         t.setForeground(Color.WHITE);
-        JLabel s = new JLabel("Centrale de gestion des urgences · Java RMI");
+        JLabel s = new JLabel("Centrale de gestion des urgences · Java RMI + JNDI");
         s.setFont(f(Font.PLAIN, 14));
         s.setForeground(new Color(255, 228, 232));
         titles.add(t); titles.add(s);
@@ -210,12 +222,12 @@ public class ClientGUI extends JFrame {
         card.add(prioLevel, c);
 
         // Exemples rapides
-        JPanel ex = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
+        JPanel ex = new JPanel(new GridLayout(1, 3, 8, 0));
         ex.setOpaque(false);
         ex.add(exemple("Incendie", "building on fire, smoke everywhere", "Route de Tunis, Sfax", 2));
         ex.add(exemple("Blessé", "quelqu'un saigne, il a besoin d'un médecin", "Sakiet Ezzit", 1));
         ex.add(exemple("Vol", "armed robbery with a knife", "Centre ville", 3));
-        c.gridy++; c.insets = new Insets(0, -6, 10, 0);
+        c.gridy++; c.insets = new Insets(0, 0, 10, 0);
         card.add(ex, c);
 
         errorLabel.setFont(f(Font.BOLD, 13));
@@ -228,6 +240,8 @@ public class ClientGUI extends JFrame {
         statusBtn.setBorderColor(LINE);
         btns.add(statusBtn);
         btns.add(sendBtn);
+        btns.setMinimumSize(new Dimension(100, 46));
+        btns.setPreferredSize(new Dimension(100, 46));
         c.gridy++; c.insets = new Insets(0, 0, 0, 0);
         card.add(btns, c);
         return card;
@@ -242,7 +256,7 @@ public class ClientGUI extends JFrame {
         c.gridy = 0; c.insets = new Insets(0, 0, 4, 0);
         card.add(title("Réponse du service"), c);
         c.gridy++; c.insets = new Insets(0, 0, 14, 0);
-        card.add(sub("Suivi de la demande à travers le système RMI."), c);
+        card.add(sub("Suivi de la demande à travers le système RMI / JNDI."), c);
         c.gridy++; c.insets = new Insets(0, 0, 16, 0);
         card.add(steps, c);
         c.gridy++; c.insets = new Insets(0, 0, 12, 0);
@@ -301,6 +315,8 @@ public class ClientGUI extends JFrame {
         for (int i = 0; i < widths.length; i++) table.getColumnModel().getColumn(i).setPreferredWidth(widths[i]);
 
         JScrollPane sp = new JScrollPane(table);
+        sp.setPreferredSize(new Dimension(100, 230));
+        sp.setMinimumSize(new Dimension(100, 200));
         sp.setBorder(BorderFactory.createLineBorder(LINE));
         sp.getViewport().setBackground(Color.WHITE);
         card.add(sp, BorderLayout.CENTER);
@@ -310,7 +326,9 @@ public class ClientGUI extends JFrame {
     // ================= Logique =================
     private void connecter() {
         try {
-            gateway = (EmergencyGateway) Naming.lookup("rmi://" + host + ":1099/EmergencyGateway");
+            // Recherche du Gateway dans l'annuaire via JNDI
+            Context ctx = JNDIConfig.context(host);
+            gateway = (EmergencyGateway) ctx.lookup(JNDIConfig.GATEWAY);
             chip.set(true, "Connecté · " + host);
         } catch (Exception e) {
             chip.set(false, "Serveur introuvable");
@@ -422,7 +440,8 @@ public class ClientGUI extends JFrame {
     private JComponent exemple(String nom, String d, String l, int p) {
         RoundButton b = new RoundButton(nom, SOFT, INK);
         b.setFont(f(Font.BOLD, 13));
-        b.setPreferredSize(new Dimension(b.getPreferredSize().width, 32));
+        b.setPreferredSize(new Dimension(80, 34));
+        b.setMinimumSize(new Dimension(60, 34));
         b.addActionListener(e -> { descArea.setText(d); locField.setText(l); prioSlider.setValue(p); errorLabel.setText(" "); });
         return b;
     }
@@ -493,6 +512,7 @@ public class ClientGUI extends JFrame {
             setOpaque(false);
             setBorder(new EmptyBorder(2, 2, 2, 2));
             setPreferredSize(new Dimension(100, h));
+            setMinimumSize(new Dimension(100, h));
             add(inner);
             Component target = inner instanceof JScrollPane ? ((JScrollPane) inner).getViewport().getView() : inner;
             target.addFocusListener(new java.awt.event.FocusAdapter() {
@@ -587,7 +607,7 @@ public class ClientGUI extends JFrame {
         final String[] names = {"Recherche", "Envoi", "Classification", "Réponse"};
         int step = -1;
         boolean finished;
-        Steps() { setPreferredSize(new Dimension(100, 40)); }
+        Steps() { setPreferredSize(new Dimension(100, 40)); setMinimumSize(new Dimension(100, 40)); }
         void reset() { step = -1; finished = false; repaint(); }
         void next() { step++; repaint(); }
         void done() { step = 3; finished = true; repaint(); }
@@ -611,7 +631,7 @@ public class ClientGUI extends JFrame {
     static class ServiceCard extends JComponent {
         private String type, status;
         private int mode; // 0 vide, 1 attente, 2 résultat, 3 erreur
-        ServiceCard() { setPreferredSize(new Dimension(100, 78)); }
+        ServiceCard() { setPreferredSize(new Dimension(100, 78)); setMinimumSize(new Dimension(100, 78)); }
         void waiting() { mode = 1; repaint(); }
         void show(String t, String s) { type = t; status = s; mode = 2; repaint(); }
         void error() { mode = 3; repaint(); }
@@ -649,7 +669,7 @@ public class ClientGUI extends JFrame {
         private final String label;
         private final Color color;
         private int value;
-        Kpi(String label, Color color) { this.label = label; this.color = color; setPreferredSize(new Dimension(100, 74)); }
+        Kpi(String label, Color color) { this.label = label; this.color = color; setPreferredSize(new Dimension(100, 74)); setMinimumSize(new Dimension(100, 74)); }
         void inc() { value++; repaint(); }
         void set(int v) { value = v; repaint(); }
         @Override protected void paintComponent(Graphics g) {
