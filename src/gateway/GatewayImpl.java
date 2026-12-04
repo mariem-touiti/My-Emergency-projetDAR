@@ -13,11 +13,11 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class GatewayImpl extends UnicastRemoteObject implements EmergencyGateway {
-    
+
     private static final long serialVersionUID = 1L;
     private int totalRequests = 0;
     private Map<String, String> serviceRegistry;
-    
+
     public GatewayImpl() throws RemoteException {
         super();
         serviceRegistry = new HashMap<>();
@@ -26,38 +26,38 @@ public class GatewayImpl extends UnicastRemoteObject implements EmergencyGateway
         serviceRegistry.put("POLICE", "rmi://localhost:1099/PoliceService");
         Logger.log("GATEWAY", "Gateway initialized with service registry");
     }
-    
+
     @Override
     public EmergencyResponse submitEmergency(EmergencyRequest request) throws RemoteException {
-        totalRequests++;
+        incrementer();
         Logger.log("GATEWAY", "Received emergency: " + request);
-        
+
         // Classify the emergency
         String serviceType = RequestClassifier.classify(request.getDescription());
         Logger.log("GATEWAY", "Classified as: " + serviceType + " (Priority: " + request.getPriority() + ")");
-        
+
         // Dispatch to appropriate service
         try {
             String serviceUrl = serviceRegistry.get(serviceType);
             EmergencyService service = (EmergencyService) Naming.lookup(serviceUrl);
-            
+
             Logger.log("GATEWAY", "Dispatching to " + serviceType + " service...");
             EmergencyResponse response = service.handleEmergency(request);
-            
+
             Logger.log("GATEWAY", "Response received: " + response.getStatus());
             return response;
-            
+
         } catch (Exception e) {
             Logger.error("GATEWAY", "Failed to dispatch: " + e.getMessage());
             return new EmergencyResponse(
-                request.getId(),
-                serviceType,
-                "ERROR",
-                "Service unavailable: " + e.getMessage()
+                    request.getId(),
+                    serviceType,
+                    "ERROR",
+                    "Service unavailable: " + e.getMessage()
             );
         }
     }
-    
+
     @Override
     public String getServiceStatus(String serviceType) throws RemoteException {
         try {
@@ -71,9 +71,14 @@ public class GatewayImpl extends UnicastRemoteObject implements EmergencyGateway
             return "OFFLINE";
         }
     }
-    
+
+    // Accès synchronisé au compteur : plusieurs clients peuvent envoyer des urgences en même temps
+    private synchronized void incrementer() {
+        totalRequests++;
+    }
+
     @Override
-    public int getTotalRequestsHandled() throws RemoteException {
+    public synchronized int getTotalRequestsHandled() throws RemoteException {
         return totalRequests;
     }
 }

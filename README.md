@@ -180,13 +180,13 @@ Le serveur crée le registre RMI sur le port 1099 et publie :
 - `rmi://localhost:1099/FireService`
 - `rmi://localhost:1099/PoliceService`
 
-![Serveur RMI](captures/serveur.png)
+
 
 ### 2. Démarrer le client graphique
 Exécuter `client.ClientGUI` (ou `java client.ClientGUI` dans `src`). Remplir la description, la localisation et la priorité, puis cliquer sur **Envoyer l'urgence**.
 Le bouton **État des services** affiche si chaque service est en ligne (`ONLINE`) ou non.
 
-![Interface graphique](captures/gui.png)
+
 
 L'appel distant est exécuté dans un `SwingWorker`, pour que la fenêtre ne se bloque pas pendant le traitement de l'urgence.
 
@@ -198,7 +198,7 @@ Exécuter `client.ClientApp` (ou `java client.ClientApp` dans `src`), puis saisi
 
 Taper `exit` dans la description pour quitter.
 
-![Client](captures/client.png)
+
 
 ### Exemples testés
 
@@ -212,7 +212,7 @@ Taper `exit` dans la description pour quitter.
 
 Le serveur affiche pour chaque demande la classification (`Classified as: …`), le service appelé et la réponse :
 
-![Logs du serveur](captures/logs.png)
+
 
 ### 4. Test sur deux machines
 1. Sur la machine serveur, récupérer son adresse IP (`ipconfig`), par exemple `192.168.1.10`.

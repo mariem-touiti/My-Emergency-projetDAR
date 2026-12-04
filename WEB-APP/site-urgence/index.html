@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyEmergency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.hero{padding:clamp(48px,7vw,96px) 0 clamp(40px,5vw,64px);background:radial-gradient(1200px 520px at 50% -10%,#ffe4e8 0%,#fff5f6 45%,#fff 75%)}
+.hero .intro{max-width:760px;margin:0 auto;text-align:center}
+.tag{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--red);font-weight:700;font-size:14px;padding:7px 16px;border-radius:999px;margin-bottom:22px;border:1px solid #fecdd3}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px #ffe4e8}
+.hero h1{font-size:clamp(40px,6vw,68px)}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{color:var(--mut);font-size:19px;margin:20px auto 32px;max-width:600px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
+.pills span{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
+.pills svg{width:18px;height:18px}
+.hero .art{max-width:560px;margin:36px auto 0}
+.art{width:100%;height:auto;display:block}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:n}
+.step{text-align:center;padding:10px 16px}
+.step b{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 14px;border-radius:50%;background:var(--ink);color:#fff;font-size:18px}
+.step p{color:var(--mut);margin-top:6px}
+.band{background:var(--red);color:#fff;border-radius:24px;padding:clamp(32px,5vw,56px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.band p{opacity:.92;margin-top:8px;font-size:18px}
+.band .btn{background:#fff;color:var(--red)}
+@media (max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+.svc{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;padding:30px}
+.svc+.svc{margin-top:20px}
+.svc .ico{width:64px;height:64px;margin:0}
+.svc .ico svg{width:34px;height:34px}
+.svc h3{font-size:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chips span{font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--soft)}
+.lbl{font-size:14px;font-weight:700;color:var(--mut);margin-bottom:6px}
+.msg{font-size:15px;background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:4px}
+.note{text-align:center;color:var(--mut);margin-top:28px}
+@media (max-width:820px){.svc{grid-template-columns:minmax(0,1fr)}}
+
+.diag{padding:clamp(16px,3vw,32px)}
+.diag svg{width:100%;height:auto;display:block}
+.diag svg text{font-family:"Plus Jakarta Sans",sans-serif}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:28px}
+.flow .card{padding:22px}
+.flow b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red2);color:var(--red);margin-bottom:12px}
+.flow code{display:block;margin-top:12px;font-size:13px;overflow-wrap:anywhere}
+.tech{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.tech span{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:600}
+.diag svg.mob{display:none}
+@media (max-width:980px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.flow{grid-template-columns:minmax(0,1fr)}.diag svg.desk{display:none}.diag svg.mob{display:block}}
+
+.card{transition:transform .2s,box-shadow .2s}
+.grid3 .card:hover,.flow .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(18,24,38,.35)}
+.links a[href^="#"]{}
+.hero .wrap.sw{display:block;margin-top:clamp(32px,5vw,56px)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.stats b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em}
+.stats span{color:var(--mut);font-size:15px}
+.comp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.comp p{margin-top:8px}
+.comp .sm{font-size:14px}
+@media (max-width:900px){.comp{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="index.html"><span><svg viewBox="0 0 24 24" width="20" height="20"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="#fff"/></svg></span>MyEmergency</a>
+  <nav class="links"><a class="on" href="index.html">Accueil</a><a href="#services">Services</a><a href="#architecture">Architecture</a><a href="simulation.html">Simulation</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="intro">
+    <h1>Le bon service,<br><em>au bon moment.</em></h1>
+    <p>Chaque appel d'urgence est analysé et envoyé en quelques secondes au service adapté.</p>
+    <div class="cta"><a class="btn red" href="simulation.html">Essayer la simulation</a><a class="btn ghost" href="#architecture">Comment ça marche</a></div>
+    <div class="pills">
+      <span><svg viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="#e11d48"/></svg>Ambulance</span>
+      <span><svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3-1-5 1-8z" fill="#f97316"/></svg>Pompiers</span>
+      <span><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#2563eb"/></svg>Police</span>
+    </div>
+  </div>
+  <svg class="art" viewBox="0 0 560 460" role="img" aria-label="Une urgence envoyée au service des pompiers">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1f3"/><stop offset="1" stop-color="#ffe4e8"/></linearGradient>
+      <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#121826" flood-opacity=".12"/></filter>
+    </defs>
+    <circle cx="290" cy="230" r="200" fill="url(#g1)"/>
+    <circle cx="290" cy="230" r="140" fill="none" stroke="#fecdd3" stroke-width="2" stroke-dasharray="4 10"/>
+    <rect x="200" y="40" width="180" height="370" rx="30" fill="#121826" filter="url(#sh)"/>
+    <rect x="210" y="52" width="160" height="346" rx="22" fill="#fff"/>
+    <rect x="262" y="62" width="56" height="8" rx="4" fill="#e7e9f0"/>
+    <text x="226" y="104" font-size="15" font-weight="800" fill="#121826" font-family="Plus Jakarta Sans,sans-serif">Nouvelle urgence</text>
+    <rect x="226" y="118" width="128" height="58" rx="10" fill="#f6f7fb"/>
+    <text x="236" y="140" font-size="12" fill="#5f6677" font-family="Plus Jakarta Sans,sans-serif">Incendie, fumée</text>
+    <text x="236" y="160" font-size="12" fill="#5f6677" font-family="Plus Jakarta Sans,sans-serif">dans un immeuble</text>
+    <rect x="226" y="186" width="128" height="30" rx="8" fill="#f6f7fb"/>
+    <text x="236" y="206" font-size="12" fill="#5f6677" font-family="Plus Jakarta Sans,sans-serif">Sfax · priorité 2</text>
+    <rect x="226" y="228" width="128" height="38" rx="10" fill="#e11d48"/>
+    <text x="290" y="252" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">Envoyer</text>
+    <rect x="226" y="282" width="128" height="96" rx="12" fill="#fff7ed" stroke="#fed7aa"/>
+    <circle cx="246" cy="304" r="12" fill="#f97316"/>
+    <path d="M246 296c.6 2.4 3.6 3.6 3.6 7.2a3.6 3.6 0 0 1-7.2 0c0-1.8 1.2-3 1.8-4.2 0 1.2.6 1.8 1.2 1.8 0-1.8-.6-3 .6-4.8z" fill="#fff"/>
+    <text x="264" y="309" font-size="13" font-weight="800" fill="#c2410c" font-family="Plus Jakarta Sans,sans-serif">Pompiers</text>
+    <text x="236" y="336" font-size="12" font-weight="700" fill="#16a34a" font-family="Plus Jakarta Sans,sans-serif">● DISPATCHED</text>
+    <text x="236" y="358" font-size="11" fill="#5f6677" font-family="Plus Jakarta Sans,sans-serif">3 camions en route</text>
+    <g filter="url(#sh)">
+      <rect x="40" y="120" width="150" height="56" rx="16" fill="#fff"/>
+      <rect x="54" y="132" width="32" height="32" rx="9" fill="#fff1f3"/>
+      <path d="M67 137h6v7h7v6h-7v7h-6v-7h-7v-6h7z" fill="#e11d48"/>
+      <text x="96" y="153" font-size="14" font-weight="700" fill="#121826" font-family="Plus Jakarta Sans,sans-serif">Ambulance</text>
+      <rect x="400" y="200" width="140" height="56" rx="16" fill="#fff"/>
+      <rect x="414" y="212" width="32" height="32" rx="9" fill="#fff7ed"/>
+      <path d="M430 216c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3-1-5 1-8z" fill="#f97316"/>
+      <text x="456" y="233" font-size="14" font-weight="700" fill="#121826" font-family="Plus Jakarta Sans,sans-serif">Pompiers</text>
+      <rect x="60" y="300" width="130" height="56" rx="16" fill="#fff"/>
+      <rect x="74" y="312" width="32" height="32" rx="9" fill="#eff6ff"/>
+      <path d="M90 316l9 3.4v6.8c0 5.6-3.9 10-9 12.3-5.1-2.3-9-6.7-9-12.3v-6.8z" fill="#2563eb"/>
+      <text x="116" y="333" font-size="14" font-weight="700" fill="#121826" font-family="Plus Jakarta Sans,sans-serif">Police</text>
+    </g>
+    <path d="M380 228 C 392 228 392 228 400 228" stroke="#f97316" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 6"/>
+  </svg>
+</div>
+<div class="wrap sw"><div class="stats">
+  <div><b>4</b><span>objets distants RMI</span></div>
+  <div><b>3</b><span>services d'urgence</span></div>
+  <div><b>74</b><span>mots-clés FR / EN</span></div>
+  <div><b>1099</b><span>port du registre</span></div>
+</div></div></section>
+
+<section class="sec soft" id="services"><div class="wrap">
+  <div class="head"><h2>Trois services, un seul numéro</h2><p>Chaque service est un objet distant RMI. Le Gateway l'appelle selon les mots-clés trouvés.</p></div>
+  <article class="card svc">
+    <div class="ico" style="background:#fff1f3;color:var(--amb)"><svg viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="currentColor"/></svg></div>
+    <div><h3>Ambulance</h3><p style="color:var(--mut);margin:6px 0 14px">Urgences médicales.</p><div class="lbl">Mots-clés</div><div class="chips"><span>blood</span><span>accident</span><span>doctor</span><span>sang</span><span>blessé</span><span>médecin</span></div></div>
+    <div><div class="lbl">Réponse</div><div class="msg">Ambulance dispatched to Sfax. ETA: 5 minutes. Medical team en route.</div></div>
+  </article>
+  <article class="card svc">
+    <div class="ico" style="background:#fff7ed;color:var(--fire)"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3-1-5 1-8z" fill="currentColor"/></svg></div>
+    <div><h3>Pompiers</h3><p style="color:var(--mut);margin:6px 0 14px">Incendies et explosions.</p><div class="lbl">Mots-clés</div><div class="chips"><span>fire</span><span>smoke</span><span>explosion</span><span>feu</span><span>incendie</span><span>fumée</span></div></div>
+    <div><div class="lbl">Réponse</div><div class="msg">Fire brigade dispatched to Sfax. 3 fire trucks en route. Evacuate the area!</div></div>
+  </article>
+  <article class="card svc">
+    <div class="ico" style="background:#eff6ff;color:var(--pol)"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="currentColor"/></svg></div>
+    <div><h3>Police</h3><p style="color:var(--mut);margin:6px 0 14px">Crimes et agressions. Service par défaut.</p><div class="lbl">Mots-clés</div><div class="chips"><span>robbery</span><span>knife</span><span>attack</span><span>vol</span><span>agression</span><span>couteau</span></div></div>
+    <div><div class="lbl">Réponse</div><div class="msg">Police units dispatched to Sfax. 3 patrol cars en route. Secure the area!</div></div>
+  </article>
+  <p class="note">Chaque mot-clé trouvé donne 2 points. Le service avec le meilleur score est choisi. Sans mot-clé, la demande part à la police.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="head"><h2>Comment ça marche</h2></div>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Décrire</h3><p>L'utilisateur décrit l'urgence, le lieu et la priorité.</p></div>
+    <div class="step"><b>2</b><h3>Classer</h3><p>Le Gateway analyse les mots-clés.</p></div>
+    <div class="step"><b>3</b><h3>Envoyer</h3><p>Le bon service reçoit la demande et répond.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="architecture"><div class="wrap">
+  <div class="head"><h2>Architecture RMI</h2><p>Le client parle à un seul objet distant : le Gateway. Le Gateway appelle ensuite le bon service.</p></div>
+
+  <div class="card diag">
+    <svg class="desk" viewBox="0 0 1000 380" role="img" aria-label="Client, registre RMI, Gateway et trois services">
+      <g fill="none" stroke-width="2.5">
+        <path d="M200 190 H 400" stroke="#121826"/>
+        <path d="M480 150 V 92" stroke="#c9ccd6" stroke-dasharray="6 6"/>
+        <path d="M150 160 C 150 70 300 60 400 60" stroke="#c9ccd6" stroke-dasharray="6 6"/>
+        <path d="M560 190 C 660 190 660 70 760 70" stroke="#e11d48"/>
+        <path d="M560 190 H 760" stroke="#f97316"/>
+        <path d="M560 190 C 660 190 660 310 760 310" stroke="#2563eb"/>
+      </g>
+      <polygon points="400,184 410,190 400,196" fill="#121826"/>
+      <text x="300" y="178" text-anchor="middle" font-size="14" fill="#5f6677">submitEmergency()</text>
+      <text x="250" y="52" text-anchor="middle" font-size="14" fill="#5f6677">lookup</text>
+      <text x="480" y="256" text-anchor="middle" font-size="14" fill="#5f6677">handleEmergency() →</text>
+      <g>
+        <rect x="40" y="150" width="160" height="80" rx="16" fill="#f6f7fb" stroke="#e7e9f0"/>
+        <text x="120" y="186" text-anchor="middle" font-size="18" font-weight="800" fill="#121826">Client</text>
+        <text x="120" y="208" text-anchor="middle" font-size="13" fill="#5f6677">ClientGUI</text>
+        <rect x="400" y="20" width="160" height="72" rx="16" fill="#f6f7fb" stroke="#e7e9f0"/>
+        <text x="480" y="52" text-anchor="middle" font-size="17" font-weight="800" fill="#121826">RMI Registry</text>
+        <text x="480" y="74" text-anchor="middle" font-size="13" fill="#5f6677">port 1099</text>
+        <rect x="400" y="150" width="160" height="80" rx="16" fill="#121826"/>
+        <text x="480" y="186" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">Gateway</text>
+        <text x="480" y="208" text-anchor="middle" font-size="13" fill="#c9ccd6">+ classification</text>
+        <rect x="760" y="40" width="200" height="60" rx="16" fill="#fff1f3"/>
+        <text x="860" y="76" text-anchor="middle" font-size="17" font-weight="800" fill="#e11d48">Ambulance</text>
+        <rect x="760" y="160" width="200" height="60" rx="16" fill="#fff7ed"/>
+        <text x="860" y="196" text-anchor="middle" font-size="17" font-weight="800" fill="#c2410c">Pompiers</text>
+        <rect x="760" y="280" width="200" height="60" rx="16" fill="#eff6ff"/>
+        <text x="860" y="316" text-anchor="middle" font-size="17" font-weight="800" fill="#2563eb">Police</text>
+      </g>
+    </svg>
+    <svg class="mob" viewBox="0 0 340 520" role="img" aria-label="Client, registre RMI, Gateway et trois services">
+      <g fill="none" stroke-width="2.5">
+        <path d="M170 80 V 180" stroke="#121826"/>
+        <path d="M120 230 H 70 V 120" stroke="#c9ccd6" stroke-dasharray="6 6"/>
+        <path d="M170 260 C 170 330 60 330 60 400" stroke="#e11d48"/>
+        <path d="M170 260 V 400" stroke="#f97316"/>
+        <path d="M170 260 C 170 330 280 330 280 400" stroke="#2563eb"/>
+      </g>
+      <g font-family="Plus Jakarta Sans,sans-serif">
+        <rect x="100" y="20" width="140" height="60" rx="14" fill="#f6f7fb" stroke="#e7e9f0"/><text x="170" y="56" text-anchor="middle" font-size="16" font-weight="800" fill="#121826">Client</text>
+        <rect x="10" y="80" width="120" height="44" rx="12" fill="#f6f7fb" stroke="#e7e9f0"/><text x="70" y="107" text-anchor="middle" font-size="13" font-weight="700" fill="#121826">Registry 1099</text>
+        <rect x="100" y="180" width="140" height="80" rx="14" fill="#121826"/><text x="170" y="216" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">Gateway</text><text x="170" y="238" text-anchor="middle" font-size="12" fill="#c9ccd6">+ classification</text>
+        <rect x="10" y="400" width="100" height="52" rx="12" fill="#fff1f3"/><text x="60" y="431" text-anchor="middle" font-size="13" font-weight="800" fill="#e11d48">Ambulance</text>
+        <rect x="120" y="400" width="100" height="52" rx="12" fill="#fff7ed"/><text x="170" y="431" text-anchor="middle" font-size="13" font-weight="800" fill="#c2410c">Pompiers</text>
+        <rect x="230" y="400" width="100" height="52" rx="12" fill="#eff6ff"/><text x="280" y="431" text-anchor="middle" font-size="13" font-weight="800" fill="#2563eb">Police</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="flow">
+    <div class="card"><b>1</b><h3>Recherche</h3><p>Le client trouve le Gateway dans le registre.</p><code>Naming.lookup()</code></div>
+    <div class="card"><b>2</b><h3>Envoi</h3><p>La demande est envoyée comme objet sérialisé.</p><code>submitEmergency(request)</code></div>
+    <div class="card"><b>3</b><h3>Classification</h3><p>Le Gateway choisit le service.</p><code>RequestClassifier.classify()</code></div>
+    <div class="card"><b>4</b><h3>Réponse</h3><p>Le service traite la demande et répond.</p><code>handleEmergency(request)</code></div>
+  </div>
+  <div class="comp">
+    <div class="card"><h3>Objets échangés</h3><p><b>EmergencyRequest</b> : ID, description, lieu, priorité (1–10), date.</p><p><b>EmergencyResponse</b> : service, statut, message.</p><p class="sm">Les deux sont <code>Serializable</code> pour passer sur le réseau.</p></div>
+    <div class="card"><h3>Côté serveur</h3><p><b>RMIServer</b> crée le registre et publie 4 objets.</p><p><b>GatewayImpl</b> et les 3 services héritent de <code>UnicastRemoteObject</code>.</p><p class="sm">Compteurs protégés par <code>synchronized</code>.</p></div>
+    <div class="card"><h3>Priorité</h3><p>Temps de traitement = priorité × 0,5 s.</p><p>Priorité 1 : 0,5 s · priorité 10 : 5 s.</p><p class="sm">Les urgences critiques passent en premier.</p></div>
+  </div>
+</div></section>
+
+<section class="sec soft"><div class="wrap">
+  <div class="head"><h2>Technologies</h2></div>
+  <div class="tech"><span>Java 21</span><span>Java RMI</span><span>RMI Registry</span><span>Serializable</span><span>Swing</span><span>synchronized</span><span>HTML · CSS · JS</span><span>Git &amp; GitHub</span></div>
+</div></section>
+
+
+<section class="sec"><div class="wrap">
+  <div class="band"><div><h2>Testez une urgence</h2><p>Voyez le routage en quelques secondes.</p></div><a class="btn" href="simulation.html">Lancer la simulation</a></div>
+</div></section>
+
+<footer class="foot"><div class="wrap"><span>MyEmergency · Mariem Touiti · LSI 3 · 2026–2027</span><a href="https://github.com/mariem-touiti/My-Emergency-projetDAR">Code source sur GitHub</a></div></footer>
+</body>
+</html>
